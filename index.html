@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ganesh Story</title>
+
+  <style>
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg,#ff6b8b,#7c4dff,#0b1020);
+      color:#fff;
+      text-align:center;
+      padding:18px;
+    }
+
+    .card{
+      width: min(860px, 96vw);
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: 0 18px 60px rgba(0,0,0,0.35);
+      backdrop-filter: blur(10px);
+      animation: pop 0.6s ease;
+    }
+    @keyframes pop{
+      from{opacity:0; transform: translateY(16px) scale(.98);}
+      to{opacity:1; transform: translateY(0) scale(1);}
+    }
+
+    .screen{display:none;}
+    .screen.active{display:block;}
+
+    h1{margin:6px 0 8px; font-size: clamp(24px, 4vw, 40px);}
+    h2{margin:10px 0; font-size: clamp(20px, 3vw, 28px);}
+
+    .np{font-size:18px; line-height:1.7; margin:10px auto; max-width:70ch;}
+    .en{font-size:14px; opacity:.85; margin-top:6px;}
+
+    .btnRow{margin-top:14px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;}
+    button{
+      border:none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 16px;
+      cursor:pointer;
+      color:#fff;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.22);
+      transition: transform .15s ease, background .15s ease;
+    }
+    button:hover{transform: translateY(-2px); background: rgba(255,255,255,0.24);}
+    button:active{transform: translateY(0) scale(.98);}
+
+    .primary{background: rgba(120,110,255,0.30);}
+    .danger{background: rgba(255,90,120,0.28);}
+
+    /* Story fade in */
+    #finalText{
+      opacity:0;
+      transform: translateY(8px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+    #finalText.show{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    /* Photos */
+    .photos{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap:12px;
+      margin-top:16px;
+    }
+    .photo{
+      position:relative;
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.18);
+      background: rgba(0,0,0,0.18);
+      min-height: 180px;
+    }
+    .photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .label{
+      position:absolute;
+      bottom:10px; left:10px;
+      font-size: 13px;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .musicBar{margin-top:14px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; align-items:center;}
+    .small{font-size:13px; opacity:.85;}
+
+    @media (max-width:640px){
+      .photos{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+
+    <!-- SCREEN 1 -->
+    <section id="screen1" class="screen active">
+      <h1>यो Ganesh Khatri का लागि मात्र हो</h1>
+      <div class="en">This is only made for Ganesh Khatri</div>
+
+      <h2>तपाईं Ganesh Khatri हो?</h2>
+      <div class="en">Are you Ganesh Khatri?</div>
+
+      <div class="btnRow">
+        <button class="primary" onclick="goYes1()">Yes / हो</button>
+        <button class="danger" onclick="goNo1()">No / होइन</button>
+      </div>
+
+      <div class="small" style="margin-top:10px;">Tip: Buttons change screens (app-style)</div>
+    </section>
+
+    <!-- SCREEN 2 -->
+    <section id="screen2" class="screen">
+      <h2>स्वागत छ Ganesh ❤️</h2>
+      <div class="en">Welcome Ganesh ❤️</div>
+
+      <div class="np">यो Dilip ले बनाएको सानो love story हो।</div>
+      <div class="en">This is a small love story made by Dilip.</div>
+
+      <h2>तपाईं आफ्नो past love हेर्न चाहनुहुन्छ?</h2>
+      <div class="en">Do you want to see your past love?</div>
+
+      <div class="btnRow">
+        <button class="primary" onclick="goYes2()">Yes / हो</button>
+        <button class="danger" onclick="goNo2()">No / होइन</button>
+      </div>
+
+      <div class="musicBar">
+        <button onclick="startMusic()">▶ Music Start</button>
+        <button onclick="stopMusic()">⏸ Pause</button>
+        <span class="small">(Phone needs 1 tap to play)</span>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section id="final" class="screen">
+      <h2 id="finalTitle">💔</h2>
+      <div id="finalText"></div>
+
+      <div id="photoWrap" style="display:none;">
+        <div class="photos">
+          <div class="photo">
+            <img src="ganesh.jpg" alt="Ganesh">
+            <span class="label">Ganesh</span>
+          </div>
+          <div class="photo">
+            <img src="sapana.jpg" alt="Sapana">
+            <span class="label">Sapana</span>
+          </div>
+        </div>
+        <div class="small" style="margin-top:10px;">
+          (If photos don’t show, check names: ganesh.jpg, sapana.jpg)
+        </div>
+      </div>
+
+      <div class="musicBar">
+        <button onclick="startMusic()">▶ Music Start</button>
+        <button onclick="stopMusic()">⏸ Pause</button>
+      </div>
+
+      <div class="btnRow" style="margin-top:16px;">
+        <button onclick="restart()">↩ Restart</button>
+      </div>
+    </section>
+
+  </main>
+
+  <audio id="bgm" preload="auto">
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    // --- Get elements ---
+    var screen1 = document.getElementById("screen1");
+    var screen2 = document.getElementById("screen2");
+    var finalScreen = document.getElementById("final");
+    var finalTitle = document.getElementById("finalTitle");
+    var finalText = document.getElementById("finalText");
+    var photoWrap = document.getElementById("photoWrap");
+    var bgm = document.getElementById("bgm");
+
+    function showScreen(which){
+      screen1.classList.remove("active");
+      screen2.classList.remove("active");
+      finalScreen.classList.remove("active");
+      which.classList.add("active");
+    }
+
+    function startMusic(){
+      bgm.volume = 0.65;
+      bgm.play().catch(function(){});
+    }
+    function stopMusic(){ bgm.pause(); }
+
+    function restart(){ location.reload(); }
+
+    function setStory(title, html, showPhotos){
+      finalTitle.textContent = title;
+      finalText.classList.remove("show");
+      finalText.innerHTML = html;
+      // small delay so animation triggers
+      setTimeout(function(){ finalText.classList.add("show"); }, 50);
+      photoWrap.style.display = showPhotos ? "block" : "none";
+    }
+
+    // --- Buttons ---
+    function goYes1(){
+      showScreen(screen2);
+    }
+
+    function goNo1(){
+      // simple safe screen swap (no template issues)
+      showScreen(finalScreen);
+      setStory("😄",
+        '<div class="np"><b>तपाईं Ganesh होइन जस्तो छ 😄</b></div>' +
+        '<div class="en"><b>You are not Ganesh 😄</b></div>',
+        false
+      );
+    }
+
+    function goNo2(){
+      showScreen(finalScreen);
+      setStory("😄",
+        '<div class="np"><b>एकचोटी हेरेर गएर 😄</b></div>' +
+        '<div class="en"><b>Go take a look once 😄</b></div>',
+        true
+      );
+    }
+
+    function goYes2(){
+      showScreen(finalScreen);
+      setStory("💔 Love Story",
+        '<div class="np">' +
+        'हामी सानैदेखि एउटै गाउँमा सँगै हुर्कियौं।<br><br>' +
+        'सानैदेखि मलाई तिमी मन पर्थ्यौ, तर भन्न सकिनँ।<br><br>' +
+        'एकदिन हिम्मत गरेर भनेँ, “म तिमीलाई मन पराउँछु।”<br>' +
+        'तिमीले भन्यौ, “म सोचेर भन्छु।”<br><br>' +
+        'दुई महिना पर्खेपछि तिमीले “हो” भनेको त्यो दिन आज पनि याद छ।<br><br>' +
+        'चार वर्ष सँगै भएर पनि किन छुट्टियौं, मलाई अझै थाहा छैन।<br>' +
+        'म अझै पनि पछुतो मान्छु।<br><br>' +
+        'म तिमीलाई अझै माया गर्छु, र जीवनभर माया गरिरहन्छु।<br><br>' +
+        '<b>Sapana, के हामी फेरि सँगै हुन सक्छौं?</b>' +
+        '</div>' +
+        '<div class="en" style="margin-top:12px;">' +
+        'We grew up together in the same village since childhood.<br><br>' +
+        'From a young age, I had feelings for you, but I never had the courage to say it.<br><br>' +
+        'One day, I gathered my courage and told you how I felt. You said, "Let me think about it."<br><br>' +
+        'After two months of waiting, you finally said yes.<br><br>' +
+        'After four years, I don’t know why we broke up. I’m still regretting it.<br><br>' +
+        '<b>Can we be together again, Sapana?</b>' +
+        '</div>',
+        true
+      );
+    }
+  </script>
+</body>
+</html>
